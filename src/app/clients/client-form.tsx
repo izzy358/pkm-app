@@ -25,7 +25,7 @@ export default function ClientForm({ client }: ClientFormProps) {
   const [phone, setPhone] = useState(client?.phone || '');
   const [company, setCompany] = useState(client?.company || '');
   const [industry, setIndustry] = useState(client?.industry || '');
-  const [status, setStatus] = useState<ClientFormProps['client']['status']>(client?.status || 'active');
+  const [status, setStatus] = useState<'active' | 'inactive' | 'lead' | 'prospect'>(client?.status ?? 'active');
   const [notes, setNotes] = useState(client?.notes || '');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -196,7 +196,7 @@ export default function ClientForm({ client }: ClientFormProps) {
         <select
           id="status"
           value={status}
-          onChange={(e) => setStatus(e.target.value as ClientFormProps['client']['status'])}
+          onChange={(e) => setStatus(e.target.value as 'active' | 'inactive' | 'lead' | 'prospect')}
           className="mt-1 block w-full p-3 bg-surface-hover border border-border rounded-md text-text-primary focus:outline-none focus:ring-primary focus:border-primary"
         >
           <option value="active">Active</option>

@@ -94,7 +94,7 @@ export default async function NotesListPage({ searchParams }: { searchParams: { 
               <p className="text-text-secondary text-sm mb-4 line-clamp-3">{note.content.substring(0, 100) || 'No content'}</p>
               {note.tags && note.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {note.tags.map((tag) => (
+                  {note.tags.map((tag: string) => (
                     <span key={tag} className="px-3 py-1 bg-primary-DEFAULT text-white text-xs rounded-full">
                       {tag}
                     </span>
